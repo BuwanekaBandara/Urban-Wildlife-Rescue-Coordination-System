@@ -9,6 +9,10 @@ public class Reptile extends Animal{
         this.isVenomous = isVenomous;
     }
 
+    public boolean isVenomous(){
+        return this.isVenomous;
+    }
+
     @Override
     public int calculateRiskFactor(){
         int score=10;

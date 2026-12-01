@@ -10,6 +10,10 @@ public class Mammal extends Animal{
         this.isAgressive = isAgressive;
     }
 
+    public boolean isAgressive(){
+        return this.isAgressive;
+    }
+
     @Override
     public int calculateRiskFactor(){
         int score=10;

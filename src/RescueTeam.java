@@ -18,69 +18,87 @@ public class RescueTeam {
         this.equipment = equipment;
         this.status = "Available";
         this.maxCapacity = maxCapacity;
-        this.currentWorkload =0;
+        this.currentWorkload = 0;
     }
 
-    public boolean isAvailable(){
-        if (this.status.equalsIgnoreCase("available")&&(this.currentWorkload<this.maxCapacity)){
+    public boolean isAvailable() {
+        if (this.status.equalsIgnoreCase("available") && (this.currentWorkload < this.maxCapacity)) {
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }
 
-    public boolean canHandleAnimal(String animalType){
-        if(animalType==null||animalType.isBlank()){
+    public boolean canHandleAnimal(String animalType) {
+        if (animalType == null || animalType.isBlank()) {
             return false;
-        }
-        else{
-            for (String animal:this.supportedAnimals){
-                if(animal.trim().equalsIgnoreCase(animalType)){
+        } else {
+            for (String animal : this.supportedAnimals) {
+                if (animal.trim().equalsIgnoreCase(animalType.trim())) {
                     return true;
                 }
             }
         }
         return false;
     }
-    public boolean hasRequiredSkill(List<String> requiredSkills){
-        if(requiredSkills==null||requiredSkills.isEmpty()){
+
+    public boolean hasRequiredSkill(List<String> requiredSkills) {
+        if (requiredSkills == null || requiredSkills.isEmpty()) {
             return true;
         }
-        for (String req:requiredSkills){
-            if(!this.skills.contains(req.trim().toLowerCase())){
+        for (String req : requiredSkills) {
+            if (req.trim().isEmpty()) {
+                continue;
+            }
+            boolean found = false;
+            for (String skill : this.skills) {
+                if (skill.trim().equalsIgnoreCase(req.trim())) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
                 return false;
             }
         }
         return true;
     }
-    public boolean hadRequiredEquipment(List<String> requiredEquipment){
-        if(requiredEquipment==null||requiredEquipment.isEmpty()){
+
+    public boolean hadRequiredEquipment(List<String> requiredEquipment) {
+        if (requiredEquipment == null || requiredEquipment.isEmpty()) {
             return true;
         }
-        for (String req:requiredEquipment){
-            boolean foundOperational=false;
-            for(Equipment eq:equipment){
-                if(eq.getName().trim().equalsIgnoreCase(req.trim().toLowerCase())&& eq.isOperational()){
-                    foundOperational=true;
+        for (String req : requiredEquipment) {
+            if (req.trim().isEmpty()) {
+                continue;
+            }
+            boolean foundOperational = false;
+            for (Equipment eq : equipment) {
+                if (eq.getName().trim().equalsIgnoreCase(req.trim()) && eq.isOperational()) {
+                    foundOperational = true;
                     break;
                 }
+            }
+            if (!foundOperational) {
+                return false;
             }
         }
         return true;
     }
-    public void increaseWorkload(){
+
+    public void increaseWorkload() {
         this.currentWorkload++;
-        if(this.currentWorkload>=this.maxCapacity){
-            this.status="Assigned";
+        if (this.currentWorkload >= this.maxCapacity) {
+            this.status = "Assigned";
         }
     }
-    public void decreaseWorkload(){
-        if (this.currentWorkload>0){
+
+    public void decreaseWorkload() {
+        if (this.currentWorkload > 0) {
             this.currentWorkload--;
         }
-        if (this.currentWorkload<this.maxCapacity && this.status.equalsIgnoreCase("Unavailable")){
-            this.status="Available";
+        if (this.currentWorkload < this.maxCapacity && this.status.equalsIgnoreCase("Assigned")) {
+            this.status = "Available";
         }
     }
 
@@ -124,9 +142,12 @@ public class RescueTeam {
         return currentWorkload;
     }
 
-    @Override
-    public String toString(){
-        return teamId+","+status+","+currentWorkload+" out of "+maxCapacity+" assigned"+supportedAnimals+","+skills+","+equipment;
+    public void setCurrentWorkload(int currentWorkload) {
+        this.currentWorkload = currentWorkload;
+    }
 
+    @Override
+    public String toString() {
+        return teamId + "," + status + "," + currentWorkload + " out of " + maxCapacity + " assigned," + supportedAnimals + "," + skills + "," + equipment;
     }
 }

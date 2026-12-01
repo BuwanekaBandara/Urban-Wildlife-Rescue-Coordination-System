@@ -10,6 +10,10 @@ public class Bird extends Animal{
         this.rescueHeight=rescueHeight;
     }
 
+    public boolean isCanFly(){
+        return this.canFly;
+    }
+
     @Override
     public int calculateRiskFactor(){
         int score=10;
